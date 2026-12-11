@@ -8,11 +8,24 @@ public class PlayerScript : MonoBehaviour
     PlayerInput playerInput;
     SpriteRenderer sr;
 
-    [SerializeField] float jumpForce = 10.0f;
-    [SerializeField] float movementForce = 5f;
+    [Header("Variables")]
+    [SerializeField] private float jumpForce = 5f;
+    [SerializeField] private float movementForce = 5f;
+    bool isGrounded;
+    [SerializeField] Transform playertransformSuelo;
+    public float temporizador;
 
+
+    [Header("Vectores")]
+    Vector2 DirecionForce;
     Vector2 movementInput;
-    bool isGrounded = false;
+    [SerializeField] Vector2 inicio;
+    [SerializeField] Vector2 PrimerCheckpoint;
+    [SerializeField] Vector2 SegundoCheckpoint;
+
+    private InputAction mover;
+    private InputAction saltar;
+
 
     void Start()
     {
@@ -23,22 +36,32 @@ public class PlayerScript : MonoBehaviour
         //no colisionar con mi propio collider
         Physics2D.queriesStartInColliders = false;
 
+        mover = playerInput.actions["Move"];
+        saltar = playerInput.actions["Jump"];
+
+        temporizador = 15f;
+
+        transform.position = inicio;
     }
 
     void Update()
     {
+        //isGrounded = Physics.Raycast(playertransformSuelo.position, Vector2.down, 0.2f);
 
-        movementInput = playerInput.actions["Move"].ReadValue<Vector2>();
+        temporizador -= Time.deltaTime;
 
-        /*
-        if (isGrounded)
+        Debug.Log(temporizador);
+
+       if(transform.position.y <= -5f || temporizador <= 0f)
         {
-            isGrounded = false;
-            Jump();
+            transform.position = inicio;
+            temporizador = 15;
+            rb.linearVelocity = new Vector2(0f, 0f);
         }
-        */
 
-        if(movementInput.x != 0f)
+
+
+        if (movementInput.x != 0f)
         {
             if(movementInput.x > 0f)
             {
@@ -54,6 +77,16 @@ public class PlayerScript : MonoBehaviour
 
 
     }
+    public void OnMovement(InputAction.CallbackContext context)
+    {
+        Vector2 entrada = context.ReadValue<Vector2>();
+        Vector2 movement = context.ReadValue<Vector2>();
+
+        Vector2 direccion = transform.right * entrada.x + transform.forward * entrada.y;
+
+        direccion = Vector2.ClampMagnitude(direccion, 1f);
+        movementInput = direccion * movementForce;
+    }
 
     public void Jump(InputAction.CallbackContext context)
     {
@@ -64,8 +97,7 @@ public class PlayerScript : MonoBehaviour
         if (context.performed && isGrounded)
         {
             Debug.Log("Jump");
-            isGrounded = false;
-            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            rb.AddForce(Vector3.up * jumpForce, ForceMode2D.Impulse);
         }
 
 
@@ -77,9 +109,23 @@ public class PlayerScript : MonoBehaviour
     {
         rb.AddForce(Vector2.right * movementInput.x * movementForce);
 
-        //isGrounded con Raycast
         RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down);
-
-
     }
+
+    public void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.CompareTag("1-Checkpoint"))
+        {
+            inicio = PrimerCheckpoint;
+            temporizador += 15;
+        }
+
+        if (other.CompareTag("2-Checkpoint"))
+        {
+            inicio = SegundoCheckpoint;
+            temporizador += 15;
+        }
+    }
+
+
 }
