@@ -12,7 +12,6 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private float movementForce = 5f;
     bool isGrounded;
-    [SerializeField] Transform playertransformSuelo;
     public float temporizador;
 
 
@@ -22,6 +21,8 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] Vector2 inicio;
     [SerializeField] Vector2 PrimerCheckpoint;
     [SerializeField] Vector2 SegundoCheckpoint;
+    [SerializeField] Vector2 TercerCheckpoint;
+    [SerializeField] Vector2 CuartoCheckpoint;
 
     private InputAction mover;
     private InputAction saltar;
@@ -41,18 +42,17 @@ public class PlayerScript : MonoBehaviour
 
         temporizador = 15f;
 
-        transform.position = inicio;
+        //transform.position = inicio;
     }
 
     void Update()
     {
-        //isGrounded = Physics.Raycast(playertransformSuelo.position, Vector2.down, 0.2f);
 
         temporizador -= Time.deltaTime;
 
         Debug.Log(temporizador);
 
-       if(transform.position.y <= -5f || temporizador <= 0f)
+       if(transform.position.y <= -11.5f || temporizador <= 0f)
         {
             transform.position = inicio;
             temporizador = 15;
@@ -109,7 +109,10 @@ public class PlayerScript : MonoBehaviour
     {
         rb.AddForce(Vector2.right * movementInput.x * movementForce);
 
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down);
+        //IsGrounded con Raycast
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, 0.8f);
+
+        isGrounded = hit.collider != null;
     }
 
     public void OnTriggerEnter2D(Collider2D other)
@@ -117,13 +120,25 @@ public class PlayerScript : MonoBehaviour
         if(other.CompareTag("1-Checkpoint"))
         {
             inicio = PrimerCheckpoint;
-            temporizador += 15;
+            temporizador += 20;
         }
 
         if (other.CompareTag("2-Checkpoint"))
         {
             inicio = SegundoCheckpoint;
-            temporizador += 15;
+            temporizador += 20;
+        }
+
+        if (other.CompareTag("3-Checkpoint"))
+        {
+            inicio = TercerCheckpoint;
+            temporizador += 30;
+        }
+
+        if (other.CompareTag("4-Checkpoint"))
+        {
+            inicio = CuartoCheckpoint;
+            temporizador += 20;
         }
     }
 
