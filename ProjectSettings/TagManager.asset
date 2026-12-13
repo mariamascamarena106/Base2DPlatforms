@@ -9,6 +9,7 @@ TagManager:
   - Ground
   - 3-Checkpoint
   - 4-Checkpoint
+  - Morado
   layers:
   - Default
   - TransparentFX

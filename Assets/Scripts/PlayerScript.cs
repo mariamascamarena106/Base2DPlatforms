@@ -1,6 +1,8 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
+using UnityEngine.UI;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -11,9 +13,11 @@ public class PlayerScript : MonoBehaviour
     [Header("Variables")]
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private float movementForce = 5f;
+  
+
     bool isGrounded;
     public float temporizador;
-
+    [SerializeField] private TMP_Text timer;
 
     [Header("Vectores")]
     Vector2 DirecionForce;
@@ -49,6 +53,8 @@ public class PlayerScript : MonoBehaviour
     {
 
         temporizador -= Time.deltaTime;
+
+        timer.text = "Time:" + temporizador.ToString("F1");
 
         Debug.Log(temporizador);
 
@@ -120,27 +126,40 @@ public class PlayerScript : MonoBehaviour
         if(other.CompareTag("1-Checkpoint"))
         {
             inicio = PrimerCheckpoint;
-            temporizador += 20;
+            temporizador = 20;
+
         }
 
         if (other.CompareTag("2-Checkpoint"))
         {
             inicio = SegundoCheckpoint;
-            temporizador += 20;
+            temporizador = 25;
+
         }
 
         if (other.CompareTag("3-Checkpoint"))
         {
             inicio = TercerCheckpoint;
-            temporizador += 30;
+            temporizador = 35;
         }
 
         if (other.CompareTag("4-Checkpoint"))
         {
             inicio = CuartoCheckpoint;
-            temporizador += 20;
+            temporizador = 20;
+            rb.gravityScale = 0.2f;
+            if(rb.linearVelocityY <= -2f)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, -2f);
+            }
+        }
+
+        if (other.CompareTag("Morado"))
+        {
+            transform.position = inicio;
         }
     }
 
+    
 
 }
