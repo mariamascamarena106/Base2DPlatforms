@@ -14,7 +14,7 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private float movementForce = 5f;
   
-
+    bool caida;
     bool isGrounded;
     public float temporizador;
     [SerializeField] private TMP_Text timer;
@@ -119,6 +119,14 @@ public class PlayerScript : MonoBehaviour
         RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, 0.8f);
 
         isGrounded = hit.collider != null;
+
+        if (caida)
+        {
+            if (rb.linearVelocity.y <= -3f)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x,-3f);
+            }
+        }
     }
 
     public void OnTriggerEnter2D(Collider2D other)
@@ -148,10 +156,7 @@ public class PlayerScript : MonoBehaviour
             inicio = CuartoCheckpoint;
             temporizador = 20;
             rb.gravityScale = 0.2f;
-            if(rb.linearVelocityY <= -2f)
-            {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, -2f);
-            }
+            caida = true;
         }
 
         if (other.CompareTag("Morado"))
