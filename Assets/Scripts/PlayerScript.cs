@@ -13,11 +13,14 @@ public class PlayerScript : MonoBehaviour
     [Header("Variables")]
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private float movementForce = 5f;
-  
+
+    bool temporizadorActivo;
     bool caida;
     bool isGrounded;
+    bool haGanado;
     public float temporizador;
     [SerializeField] private TMP_Text timer;
+    [SerializeField] private GameObject Win;
 
     [Header("Vectores")]
     Vector2 DirecionForce;
@@ -27,6 +30,7 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] Vector2 SegundoCheckpoint;
     [SerializeField] Vector2 TercerCheckpoint;
     [SerializeField] Vector2 CuartoCheckpoint;
+    Vector2 InicioInicial = new Vector2 (-2.94f, -1.67f);
 
     private InputAction mover;
     private InputAction saltar;
@@ -38,6 +42,7 @@ public class PlayerScript : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         playerInput = GetComponent<PlayerInput>();
 
+        temporizadorActivo = true;
         //no colisionar con mi propio collider
         Physics2D.queriesStartInColliders = false;
 
@@ -46,13 +51,16 @@ public class PlayerScript : MonoBehaviour
 
         temporizador = 15f;
 
-        //transform.position = inicio;
+        //transform.position = InicioInicial;
     }
 
     void Update()
     {
+        if (temporizadorActivo)
+        {
+            temporizador -= Time.deltaTime;
+        }
 
-        temporizador -= Time.deltaTime;
 
         timer.text = "Time:" + temporizador.ToString("F1");
 
@@ -163,8 +171,26 @@ public class PlayerScript : MonoBehaviour
         {
             transform.position = inicio;
         }
+
+        if (other.CompareTag("Win"))
+        {
+            Win.SetActive(true);
+            rb.linearVelocity = Vector2.zero;
+            temporizadorActivo = false;
+        }
     }
 
-    
+    public void Restart()
+    {
+        inicio = InicioInicial;
+        transform.position = InicioInicial;
+
+        rb.linearVelocity = Vector2.zero;
+        caida = false;
+        rb.gravityScale = 1f;
+        Win.SetActive(false);
+        temporizadorActivo = true;
+        temporizador = 15f;
+    }
 
 }
