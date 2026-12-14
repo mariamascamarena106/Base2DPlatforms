@@ -21,6 +21,7 @@ public class PlayerScript : MonoBehaviour
     public float temporizador;
     [SerializeField] private TMP_Text timer;
     [SerializeField] private GameObject Win;
+    [SerializeField] private GameObject Candado;
 
     [Header("Vectores")]
     Vector2 DirecionForce;
@@ -30,6 +31,7 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] Vector2 SegundoCheckpoint;
     [SerializeField] Vector2 TercerCheckpoint;
     [SerializeField] Vector2 CuartoCheckpoint;
+    [SerializeField] Vector2 NieveCP;
     Vector2 InicioInicial = new Vector2 (-2.94f, -1.67f);
 
     private InputAction mover;
@@ -49,7 +51,7 @@ public class PlayerScript : MonoBehaviour
         mover = playerInput.actions["Move"];
         saltar = playerInput.actions["Jump"];
 
-        temporizador = 15f;
+        temporizador = 20f;
 
         //transform.position = InicioInicial;
     }
@@ -167,6 +169,13 @@ public class PlayerScript : MonoBehaviour
             caida = true;
         }
 
+
+        if (other.CompareTag("Nieve-CP"))
+        {
+            inicio = NieveCP;
+            temporizador = 20;
+        }
+
         if (other.CompareTag("Morado"))
         {
             transform.position = inicio;
@@ -177,6 +186,11 @@ public class PlayerScript : MonoBehaviour
             Win.SetActive(true);
             rb.linearVelocity = Vector2.zero;
             temporizadorActivo = false;
+        }
+
+        if (other.CompareTag("Llave"))
+        {
+            Destroy(Candado);
         }
     }
 
