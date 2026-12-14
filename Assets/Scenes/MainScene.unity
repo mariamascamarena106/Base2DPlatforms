@@ -25193,10 +25193,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: fishSwim1_0
       objectReference: {fileID: 0}
-    - target: {fileID: 5192450928678812744, guid: b5324c161431c384fbd464cc0ed0c1e8, type: 3}
-      propertyPath: rotacion.z
-      value: -270
-      objectReference: {fileID: 0}
     - target: {fileID: 5543336958170201534, guid: b5324c161431c384fbd464cc0ed0c1e8, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.892551
