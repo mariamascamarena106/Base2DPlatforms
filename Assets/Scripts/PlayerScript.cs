@@ -11,8 +11,8 @@ public class PlayerScript : MonoBehaviour
     SpriteRenderer sr;
 
     [Header("Variables")]
-    [SerializeField] private float jumpForce = 5f;
-    [SerializeField] private float movementForce = 5f;
+    [SerializeField] private float jumpForce;
+    [SerializeField] private float movementForce;
 
     bool temporizadorActivo;
     bool caida;
@@ -38,11 +38,16 @@ public class PlayerScript : MonoBehaviour
     private InputAction saltar;
 
 
+    private Animator animator;
+
+ 
+
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
         playerInput = GetComponent<PlayerInput>();
+        animator = GetComponent<Animator>();
 
         temporizadorActivo = true;
         //no colisionar con mi propio collider
@@ -51,7 +56,10 @@ public class PlayerScript : MonoBehaviour
         mover = playerInput.actions["Move"];
         saltar = playerInput.actions["Jump"];
 
+
+
         temporizador = 20f;
+        jumpForce = 3f;
 
         //transform.position = InicioInicial;
     }
@@ -66,7 +74,7 @@ public class PlayerScript : MonoBehaviour
 
         timer.text = "Time:" + temporizador.ToString("F1");
 
-        Debug.Log(temporizador);
+        //Debug.Log(temporizador);
 
        if(transform.position.y <= -11.5f || temporizador <= 0f)
         {
@@ -90,7 +98,16 @@ public class PlayerScript : MonoBehaviour
            
         }
 
+        //Animación
 
+        if(rb.linearVelocity != Vector2.zero)
+        {
+            animator.Play("Walk");
+        }
+        else
+        {
+            animator.Play("iddle");
+        }
 
     }
     public void OnMovement(InputAction.CallbackContext context)
@@ -145,6 +162,7 @@ public class PlayerScript : MonoBehaviour
         {
             inicio = PrimerCheckpoint;
             temporizador = 20;
+            jumpForce = 6f;
 
         }
 
@@ -206,5 +224,10 @@ public class PlayerScript : MonoBehaviour
         temporizadorActivo = true;
         temporizador = 15f;
     }
+
+
+
+
+
 
 }
